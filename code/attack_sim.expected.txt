@@ -1,0 +1,3 @@
+n=7 f=1 q=6 L=2 D=2 S=4: k=4  simulated 0.26265  predicted 0.26172
+n=9 f=2 q=7 L=2 D=3 S=8: k=4  simulated 0.76195  predicted 0.76270
+n=10 f=2 q=8 L=2 D=3 S=4: k=5  simulated 0.89097  predicted 0.89062

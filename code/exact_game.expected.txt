@@ -1,0 +1,8 @@
+GF(7), n=k=3: optimal adversary wins 4/8 coin sequences; soundness bound = 4/8
+GF(11), n=k=4: optimal adversary wins 4/16 coin sequences; soundness bound = 4/16
+GF(11), n=4, S=2, L=1, k=4: optimal adversary wins 4/16; sharper count = 4/16; count with C(n,k) = 4/16
+GF(11), n=4, S=2, L=2, k=3: optimal adversary wins 8/16; sharper count = 8/16; count with C(n,k) = 32/16
+GF(11), n=4, S=2, L=3, k=2: optimal adversary wins 16/16; sharper count = 16/16; count with C(n,k) = 96/16
+GF(13), n=4, S=3, L=2, k=3: optimal adversary wins 27/81; sharper count = 27/81; count with C(n,k) = 108/81
+GF(11), n=5, S=2, L=2, k=4: optimal adversary wins 8/32; sharper count = 8/32; count with C(n,k) = 40/32
+GF(11), n=5, S=2, L=3, k=3: optimal adversary wins 16/32; sharper count = 16/32; count with C(n,k) = 160/32

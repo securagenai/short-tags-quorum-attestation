@@ -1,0 +1,4 @@
+Bernoulli comparison: no violation beyond floating-point rounding (all differences < 1e-12)
+collision bound: unmarked statements checked without violation: 1433
+small-g count / bound on random channels, largest ratio (should be <= 1): 0.000
+small-g count / bound on projective planes PG(2,q), q <= 13 (should be <= 1): 0.929 at the threshold, 0.859 for theta = 31/32

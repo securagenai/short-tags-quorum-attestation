@@ -1,0 +1,39 @@
+== Example A: n=125 f=31 q=94 L=32 m=256; D=11 s=16 w=24
+ k = 32, tag bits r = 40, D*w = 264 (statements padded), n*2^s <= 2^w: True
+ C(125,32) = 618523425619392873709903437125
+ soundness bound, machine-checked form with C(n,k): error ~ 2^-167.2748  (target 2^-167)
+ sharper count with C(n-L+1,k) = C(94,32): error ~ 2^-182.7983
+ interpolation attack: 10 free draws, 22 of the remaining 84 must hit: error ~ 2^-212.59
+ deterministic tags: r >= m - log2(n/(n-k+1)) ~ 255.589; r = 255 excluded exactly (n < 2(n-k+1)): True, hence r >= 256
+ honest intersection t = 2q-n-f = 32; D = ceil(m/w): True; unique claim: yes (t >= D); any scheme: conflicts unavoidable unless r*t >= m, i.e. r >= 8
+== Example B: n=94 f=31 q=63 L=16 m=256; D=8 s=24 w=32
+ k = 17, tag bits r = 56, D*w = 256 (statements not padded), n*2^s <= 2^w: True
+ C(94,17) = 2105674584108457986
+ soundness bound, machine-checked form with C(n,k): error ~ 2^-129.8648  (target 2^-129)
+ sharper count with C(n-L+1,k) = C(79,17): error ~ 2^-134.5843
+ interpolation attack: 8 free draws, 9 of the remaining 71 must hit: error ~ 2^-154.62
+ deterministic tags: r >= m - log2(n/(n-k+1)) ~ 255.731; r = 255 excluded exactly (n < 2(n-k+1)): True, hence r >= 256
+ honest intersection t = 2q-n-f = 1; D = ceil(m/w): True; unique claim: no (t*w < m); any scheme: conflicts unavoidable unless r*t >= m, i.e. r >= 256
+== smallest tag length certified for the Reed-Solomon scheme (r, D, s, w)
+  Example A (lam=167): with C(n,k): (40, 11, 16, 24);  with the sharper count: (39, 12, 16, 23), error ~ 2^-167.3702, unique claim: True
+  Example B (lam=129): with C(n,k): (56, 8, 24, 32);  with the sharper count: (56, 8, 24, 32), error ~ 2^-134.5843, unique claim: False
+== n = 3f+1 with a quorum larger than n-f: n=94 f=31 q=67 L=20, code of Example B
+  n = 3f+1: True; k = 17; 2q-n-f = 9 >= D = 8: True; q > n-f: 67 > 63; soundness bound ~ 2^-129.8648
+== Winternitz chain counts (base 16, 32-byte chain values) and per-signer bytes
+  256-bit input: 64+3=67 chains, 2144 bytes of chain values; with a 20-node path and a 0-byte coin: 2784 bytes
+   56-bit input: 14+2=16 chains, 512 bytes of chain values; with a 20-node path and a 3-byte coin: 1155 bytes
+   40-bit input: 10+2=12 chains, 384 bytes of chain values; with a 20-node path and a 2-byte coin: 1026 bytes
+   39-bit input: 10+2=12 chains, 384 bytes of chain values; with a 20-node path and a 2-byte coin: 1026 bytes
+== random-code variant (s=w=20, D=13, a=123, J=83, n=125, k=32, m=256)
+  delta_pair < 2^-170: True | delta_list < 2^-179: True | conditional < 2^-142: True
+  total < 2^-142: True
+== exact checks of the inequalities quoted in the paper (tenths of an exponent: 10th powers)
+  Example A, soundness bound (C(n,k)) < 2^-167: True
+  Example A, soundness bound (C(n,k)) < 2^-167.2: True
+  Example A, sharper count < 2^-182.7: True
+  Example A, interpolation attack > 2^-213: True
+  Example B, soundness bound (C(n,k)) < 2^-129: True
+  Example B, soundness bound (C(n,k)) < 2^-129.8: True
+  Example B, sharper count < 2^-134.5: True
+  Example B, interpolation attack > 2^-155: True
+  Example A with 39-bit tags (D=12, s=16, w=23), sharper count < 2^-167.3: True
