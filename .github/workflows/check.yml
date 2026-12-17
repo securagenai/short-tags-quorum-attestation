@@ -1,0 +1,39 @@
+name: Check artifact
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean:
+    name: Lean proofs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install elan (the toolchain version is read from lean/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the proofs
+        working-directory: lean
+        run: lake build
+      - name: Compare the axiom audit with the recorded output
+        working-directory: lean
+        run: lake env lean Audit.lean | diff - audit_output.txt
+      - name: No sorry, no native_decide, no added axiom
+        run: |
+          if grep -rnE '\bsorry\b|native_decide|^axiom ' lean/ShortAttest/; then exit 1; fi
+
+  scripts:
+    name: Python scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run the five scripts and compare with the recorded outputs
+        run: |
+          python3 --version
+          for f in paper_numbers finite_converse lemma_tests attack_sim exact_game; do
+            echo "== $f"
+            python3 "code/$f.py" | diff - "code/$f.expected.txt"
+          done
