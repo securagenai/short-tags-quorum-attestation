@@ -4,7 +4,7 @@ Results are referred to by name, not by number.  Exponents printed with "~" are 
 point approximations for information only; every inequality that the paper quotes is
 verified at the end of the output with exact integer or rational arithmetic.
 Python 3 standard library only."""
-from math import comb, log2, floor, ceil
+from math import comb, log2
 from fractions import Fraction
 
 def upper_bits(n, k, D, s):
@@ -26,15 +26,16 @@ def attack_bits(n, L, k, D, s, free):
 def min_tag_rs(n, k, m, lam, h=None):
     """Smallest r = s + w for which the bound C(h,k)((D-1)/2^s)^(k-D) certifies error <= 2^-lam,
        over all integers D, s, w with 2 <= D < k, D*w >= m, n*2^s <= 2^w.  h = n is the
-       machine-checked corollary, h = n-L+1 the sharper count.  Exact arithmetic."""
+       machine-checked corollary, h = n-L+1 the sharper count.  Integers only: for each D
+       the least admissible s is found (it exists because k - D >= 1), w is the least width
+       with D*w >= m and n*2^s <= 2^w, and ceil(log2 n) = (n-1).bit_length()."""
     best = None; h = n if h is None else h
     for D in range(2, k):
-        for s in range(1, 200):
-            if comb(h, k) * (D-1)**(k-D) * 2**lam > 2**(s*(k-D)): continue
-            w = max(ceil(m / D), s + ceil(log2(n)))
-            assert n * 2**s <= 2**w and D*w >= m
-            if best is None or s + w < best[0]: best = (s + w, D, s, w)
-            break
+        s = 1
+        while comb(h, k) * (D-1)**(k-D) * 2**lam > 2**(s*(k-D)): s += 1
+        w = max(-(-m // D), s + (n - 1).bit_length())
+        assert n * 2**s <= 2**w and D*w >= m
+        if best is None or s + w < best[0]: best = (s + w, D, s, w)
     return best
 
 EXAMPLES = (("A", 125, 31, 94, 32, 256, 11, 16, 24, 167, 10),     # last entry: free draws of the attack
@@ -54,9 +55,9 @@ for name, n, f, q, L, m, D, s, w, lam, free in EXAMPLES:
     print(" deterministic tags: r >= m - log2(n/(n-k+1)) ~ %.3f; r = %d excluded exactly (n < 2(n-k+1)): %s, hence r >= %d"
           % (m + log2((n-k+1)/n), m - 1, n < 2*(n-k+1), m))
     t = 2*q - n - f
-    print(f" honest intersection t = 2q-n-f = {t}; D = ceil(m/w): {D == ceil(m/w)};"
+    print(f" honest intersection t = 2q-n-f = {t}; D = ceil(m/w): {D == -(-m // w)};"
           f" unique claim: {'yes (t >= D)' if t >= D else 'no (t*w < m)'};"
-          f" any scheme: conflicts unavoidable unless r*t >= m, i.e. r >= {ceil(m/t) if t > 0 else 'inf'}")
+          f" any scheme: conflicts unavoidable unless r*t >= m, i.e. r >= {-(-m // t) if t > 0 else 'inf'}")
 
 print("== smallest tag length certified for the Reed-Solomon scheme (r, D, s, w)")
 for name, n, f, q, L, m, D, s, w, lam, free in EXAMPLES:
@@ -73,7 +74,7 @@ print(f"  n = 3f+1: {n == 3*f+1}; k = {k}; 2q-n-f = {2*q-n-f} >= D = {D}: {2*q-n
 
 print("== Winternitz chain counts (base 16, 32-byte chain values) and per-signer bytes")
 for bits, coin in ((256, 0), (56, 3), (40, 2), (39, 2)):
-    a = ceil(bits/4); cs = floor(log2(15*a)/4) + 1
+    a = -(-bits // 4); cs = ((15*a).bit_length() - 1) // 4 + 1      # floor(log16(15a)) + 1
     print("  %3d-bit input: %d+%d=%d chains, %d bytes of chain values; with a 20-node path and a %d-byte coin: %d bytes"
           % (bits, a, cs, a+cs, 32*(a+cs), coin, 32*(a+cs) + 640 + coin))
 

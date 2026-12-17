@@ -11,13 +11,16 @@ for all integers b, s >= 1 with b <= R and every rational c >= 1 with 31*c*b^s >
 where p_j is any number in (0,1] with Pr[Bin(h-j, p_j) >= k-j] >= 2^(1-lam) and B(h,d) is
 the number of windows:  B(h,h) = 1,  B(h,d) = 1 + B(h-d,d) if 2d <= h,  B(h,d) = B(h,h-d)
 otherwise.  If the right-hand side is below 2^m, tags of r bits are impossible.  Every
-rounding below is upward, i.e. against the conclusion.
+rounding below is upward, i.e. against the conclusion.  The right-hand side is computed
+and compared with integers only; values printed with "~" are floating-point
+approximations for display, and the closed form proposes its candidate in floating point
+but excludes r with exact rational arithmetic.
 
 The active identities are all identities except the L-1 endorsers: h = n - L + 1, because
 corruptions may be decided after the tags are seen.  The script also evaluates the bound
 for an adversary that fixes its f corruptions in advance, h = n - q + k, and, as a
 regression test, the two integers of an earlier draft of the paper (cyclic windows,
-h/gcd(h,d) of them), which two reviewers had reproduced independently.
+h/gcd(h,d) of them).
 Python 3 standard library only.
 """
 from math import comb, gcd, isqrt, log2, sqrt
@@ -46,8 +49,8 @@ def thresholds(h, k, lam):
     return out
 
 def ceil_root(A, B, s):
-    """Smallest integer z with z^s * B >= A."""
-    z = max(1, int((A / B) ** (1.0 / s))) if A.bit_length() - B.bit_length() < 900 else 1
+    """Smallest integer z with z^s * B >= A (integers only)."""
+    z = 1
     while z**s * B < A: z *= 2
     lo, hi = 0, z
     while hi - lo > 1:

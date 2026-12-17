@@ -8,7 +8,10 @@
        the lines of the projective planes PG(2,q): one statement per line, uniform on its
        q+1 points, any two lines meeting in one point.  There g = 1/(q+1) for all
        q^2+q+1 statements and the bound is nearly attained.
-   Exact rational arithmetic for (1), (2) and the projective planes."""
+   Arithmetic: in (1) the heterogeneous tail is exact (rationals) and the binomial tail with
+   the geometric-mean parameter is floating point, compared with tolerance 1e-12; (2) and the
+   projective planes are exact (rationals); (3) on random channels compares in floating
+   point."""
 import random, itertools
 from fractions import Fraction as Fr
 from math import comb, sqrt, prod
