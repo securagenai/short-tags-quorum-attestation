@@ -1,0 +1,6 @@
+name = "ShortAttest"
+version = "0.1.0"
+defaultTargets = ["ShortAttest"]
+
+[[lean_lib]]
+name = "ShortAttest"
