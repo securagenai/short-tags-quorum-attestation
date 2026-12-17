@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this artifact, please cite the accompanying paper and this software."
 type: software
 title: "Short Tags for Quorum Attestation Without Prior Agreement: Lean 4 proofs and scripts"
-version: "1.4"
-date-released: 2026-12-15
+version: "1.5"
+date-released: 2026-12-17
 license: Apache-2.0
 authors:
   - family-names: Feretzakis
@@ -23,8 +23,8 @@ abstract: >-
   paper "Short Tags for Quorum Attestation Without Prior Agreement: Rate Bounds and a
   Machine-Checked Soundness Core". The Lean files prove the counting statements behind
   adaptive soundness and uniqueness of the Reed-Solomon tag scheme, the polynomial root
-  bound and the numeric bounds of the paper's two examples; the reduction from the game
-  is argued in the paper. The scripts recompute the numbers of the paper and check every
+  bound and the error bounds of the construction in the paper's two examples; the
+  reduction from the game is argued in the paper. The scripts recompute the numbers of the paper and check every
   quoted inequality with exact arithmetic.
 keywords:
   - quorum attestation

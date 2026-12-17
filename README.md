@@ -1,6 +1,6 @@
 # Artifact: Short Tags for Quorum Attestation Without Prior Agreement
 
-Version 1.4, 15 December 2026. Accompanies the paper of the same title by Georgios
+Version 1.5, 17 December 2026. Accompanies the paper of the same title by Georgios
 Feretzakis, Anastasia Zafeiri and Alexandros Papaspyridis (securagen.ai). Results are
 referred to by name; theorem numbers are those of the paper.
 
@@ -37,8 +37,9 @@ Then, in a new shell:
     lake env lean Audit.lean   # axioms: propext, Classical.choice, Quot.sound only
 
 `elan` reads the version from `lean/lean-toolchain`. There is no `sorry`, no `native_decide`
-and no added axiom:
+and no added axiom (from the top directory of the artifact):
 
+    cd ..
     grep -rnE "\bsorry\b|native_decide|^axiom " lean/ShortAttest/     # prints nothing
 
 ## What is proved (Lean)
@@ -88,6 +89,8 @@ the tag of `y` for the same coin. The theorem bounds this count for every advers
 which each identity draws at most once.
 
 ## Run the scripts
+
+From the top directory of the artifact:
 
     python3 code/paper_numbers.py
     python3 code/exact_game.py      # every optimum equals the corresponding bound
